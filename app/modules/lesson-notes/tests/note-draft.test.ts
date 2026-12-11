@@ -43,6 +43,13 @@ describe("noteDraft", () => {
     });
   });
 
+  it("trims the saved Note too, in case it was stored with whitespace", () => {
+    expect(noteDraft("my note", "  my note\n")).toMatchObject({
+      kind: "saved",
+      canSave: false,
+    });
+  });
+
   it("can save an edit to the saved Note", () => {
     expect(noteDraft("my note, edited", "my note")).toMatchObject({
       kind: "unsaved",
