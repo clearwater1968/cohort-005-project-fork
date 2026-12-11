@@ -78,6 +78,22 @@ function NoteStatus({
   if (error) {
     return <span className="text-xs text-destructive">{error}</span>;
   }
+  // The Save button is disabled for these drafts, so the server's own
+  // message can never arrive: say here why the Student cannot save.
+  if (draft.kind === "too-long") {
+    return (
+      <span className="text-xs text-destructive">
+        Note must be {draft.max} characters or fewer
+      </span>
+    );
+  }
+  if (draft.kind === "empty" && note) {
+    return (
+      <span className="text-xs text-destructive">
+        Write something before saving your note
+      </span>
+    );
+  }
   if (draft.kind === "unsaved") {
     return (
       <span className="text-xs text-muted-foreground">Unsaved changes</span>
